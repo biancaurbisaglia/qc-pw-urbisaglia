@@ -20,7 +20,7 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run SauceDemo Playwright tests
-        run: npx playwright test tests/saucedemo --project=chromium-desktop
+        run: npx playwright test tests/saucedemo --project=chromium
       - uses: actions/upload-artifact@v4
         if: always()
         with:

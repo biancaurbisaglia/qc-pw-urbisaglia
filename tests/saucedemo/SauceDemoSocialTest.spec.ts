@@ -13,24 +13,34 @@ test.describe('SauceDemo - Redes sociales en footer', () => {
   test('Verificar enlaces y apertura en nueva pestaña de X, Facebook y LinkedIn', async ({ page }) => {
     const socialLinksPage = new SauceSocialLinksPage(page);
 
-    const socialNetworks: { network: SocialNetwork; urlPattern: RegExp }[] = [
+    const socialNetworks: {
+      network: SocialNetwork;
+      expectedHref: string;
+      urlPattern: RegExp;
+    }[] = [
       {
-        network: 'X',
-        urlPattern: /(twitter\.com|x\.com)\/.*saucelabs/i,
+        network: 'x',
+        expectedHref: 'https://x.com/saucelabs',
+        urlPattern: /(x\.com|twitter\.com)\/saucelabs/i,
       },
       {
-        network: 'FACEBOOK',
-        urlPattern: /facebook\.com\/(saucelabs|login\/\?next=.*saucelabs)/i,
+        network: 'facebook',
+        expectedHref: 'https://www.facebook.com/saucelabs',
+        urlPattern: /facebook\.com\/saucelabs/i,
       },
       {
-        network: 'LINKEDIN',
-        urlPattern: /linkedin\.com\/.*sauce-labs/i,
+        network: 'linkedin',
+        expectedHref: 'https://www.linkedin.com/company/sauce-labs/',
+        urlPattern: /linkedin\.com\/company\/sauce-labs/i,
       },
     ];
 
-    for (const { network, urlPattern } of socialNetworks) {
-      await test.step(`Validar enlace de ${network}`, async () => {
-        await socialLinksPage.verifySocialLinkVisibleAndEnabled(network);
+    await expect(socialLinksPage.footer).toBeVisible();
+
+    for (const { network, expectedHref, urlPattern } of socialNetworks) {
+      await test.step(`Validar enlace de ${network.toUpperCase()}`, async () => {
+        expect(await socialLinksPage.getLinkHref(network)).toBe(expectedHref);
+        expect(await socialLinksPage.getTarget(network)).toBe('_blank');
 
         const newTab = await socialLinksPage.openSocialLink(network);
         await expect(newTab).toHaveURL(urlPattern);

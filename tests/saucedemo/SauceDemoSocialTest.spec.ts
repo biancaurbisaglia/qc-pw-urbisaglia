@@ -5,9 +5,9 @@ import { SauceSocialLinksPage, SocialNetwork } from '../../pages/saucedemo/Sauce
 test.describe('SauceDemo - Redes sociales en footer', () => {
   test.beforeEach(async ({ page }) => {
     const loginPage = new SauceLoginPage(page);
-    await loginPage.navigate();
+    await loginPage.goto();
     await loginPage.login('standard_user', 'secret_sauce');
-    await expect(page).toHaveURL(/inventory\.html/);
+    await loginPage.waitForInventoryPage();
   });
 
   test('Verificar enlaces y apertura en nueva pestaña de X, Facebook y LinkedIn', async ({ page }) => {

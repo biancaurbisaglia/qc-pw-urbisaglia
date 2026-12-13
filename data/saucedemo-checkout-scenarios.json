@@ -13,5 +13,20 @@
       "total": "Total: $43.18",
       "confirmation": "Thank you for your order!"
     }
+  },
+  {
+    "scenario": "checkout exitoso con remera y campera",
+    "products": ["Sauce Labs Bolt T-Shirt", "Sauce Labs Fleece Jacket"],
+    "customer": {
+      "firstName": "Bianca",
+      "lastName": "Urbisaglia",
+      "postalCode": "5000"
+    },
+    "expected": {
+      "subtotal": "Item total: $65.98",
+      "tax": "Tax: $5.28",
+      "total": "Total: $71.26",
+      "confirmation": "Thank you for your order!"
+    }
   }
 ]
